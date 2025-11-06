@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">spastan</string>
+    <string name="title_activity_main">spastan</string>
+    <string name="package_name">ionic.spastan</string>
+    <string name="custom_url_scheme">ionic.spastan</string>
+</resources>

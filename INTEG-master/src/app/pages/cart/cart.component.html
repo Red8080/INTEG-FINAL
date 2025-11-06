@@ -1,0 +1,81 @@
+<ion-app>
+  <!-- SIDE MENU -->
+  <ion-menu contentId="main-content" menuId="mainMenu" side="start" type="overlay">
+    <ion-content class="menu-content">
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline"></ion-icon> Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
+    <ion-header class="header">
+      <ion-toolbar color="light">
+        <ion-buttons slot="start">
+          <ion-menu-button autoHide="false"></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+            <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="cart-content" fullscreen>
+      <div class="cart-container">
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+          <ion-icon name="cart-outline"></ion-icon>
+          <p>Your cart is empty</p>
+        </div>
+
+        <div *ngFor="let item of cartItems" class="cart-item">
+          <img [src]="item.image" alt="{{ item.name }}">
+          <div class="cart-info">
+            <h3>{{ item.name }}</h3>
+            <p>₱{{ item.price }}</p>
+            <div class="quantity-control">
+              <ion-button fill="clear" (click)="decreaseQuantity(item)">-</ion-button>
+              <span>{{ item.quantity }}</span>
+              <ion-button fill="clear" (click)="increaseQuantity(item)">+</ion-button>
+            </div>
+          </div>
+          <ion-icon name="trash-outline" class="remove-icon" (click)="removeItem(item)"></ion-icon>
+        </div>
+
+        <div class="cart-summary" *ngIf="cartItems.length > 0">
+          <h3>Total: ₱{{ getTotal() }}</h3>
+<ion-button expand="block" class="checkout-btn" (click)="checkout()">
+  Checkout
+</ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </div>
+</ion-app>

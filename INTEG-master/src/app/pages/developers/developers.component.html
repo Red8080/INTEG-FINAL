@@ -1,0 +1,155 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu" type="overlay">
+    <ion-content class="menu-content">
+
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" class="log-out-outline"></ion-icon> Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+  
+  <ion-content id="main-content" fullscreen>
+    <div class="header">
+      <div class="top-row">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="/assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+          <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+    
+    <div class="dev-container">
+      <ion-card-title style="text-align: center; font-size: 35px;">DEVELOPERS</ion-card-title>
+      <ion-card class="dev-card">
+        <ion-card-header>
+          <img src="assets/icon/kyla.jpg"/>
+          <ion-card-title>KYLA GAY CARIÑO</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="role"> Information Technology | Frontend Developer </p>
+          <p class="exp">Proficiencies</p>
+
+          <div class="proficiency-grid">
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/18/2/html5-without-wordmark-color-logo-png_seeklogo-184157.png" alt="">
+              <span>HTML</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/42/2/css-3-logo-png_seeklogo-426083.png" alt="">
+              <span>CSS</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/javascript-js-logo-png_seeklogo-273557.png" alt="">
+              <span>JavaScript</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/1/c-logo-png_seeklogo-272951.png" alt="">
+              <span>C++</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/java-logo-png_seeklogo-273556.png" alt="">
+              <span>Java</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="
+              https://images.seeklogo.com/logo-png/10/2/php-logo-png_seeklogo-108600.png" alt="">
+              <span>PHP</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/oracle-logo-png_seeklogo-273777.png" alt="">
+              <span>Oracle SQL</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/33/2/figma-logo-png_seeklogo-332042.png" alt="">
+              <span>Figma</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/48/1/ionic-logo-png_seeklogo-480544.png" alt="">
+              <span>Ionic</span>
+            </div>
+          </div>
+          
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="dev-card">
+        <ion-card-header>
+          <img src="assets/icon/red.png"/>
+          <ion-card-title>RODGE FARANIAL</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="role"> Information Technology | Backend Developer </p>
+          <p class="exp">Proficiencies</p>
+          
+          <div class="proficiency-grid">
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/18/2/html5-without-wordmark-color-logo-png_seeklogo-184157.png" alt="">
+              <span>HTML</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/42/2/css-3-logo-png_seeklogo-426083.png" alt="">
+              <span>CSS</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/javascript-js-logo-png_seeklogo-273557.png" alt="">
+              <span>JavaScript</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/1/c-logo-png_seeklogo-272951.png" alt="">
+              <span>C++</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/java-logo-png_seeklogo-273556.png" alt="">
+              <span>Java</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="
+              https://images.seeklogo.com/logo-png/10/2/php-logo-png_seeklogo-108600.png" alt="">
+              <span>PHP</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/27/2/oracle-logo-png_seeklogo-273777.png" alt="">
+              <span>Oracle SQL</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/33/2/figma-logo-png_seeklogo-332042.png" alt="">
+              <span>Figma</span>
+            </div>
+            <div class="proficiency-item">
+              <img src="https://images.seeklogo.com/logo-png/48/1/ionic-logo-png_seeklogo-480544.png" alt="">
+              <span>Ionic</span>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+  </ion-content>
+</ion-app>

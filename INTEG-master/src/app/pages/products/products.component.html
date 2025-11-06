@@ -1,0 +1,92 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu" type="overlay">
+    <ion-content class="menu-content">
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline"></ion-icon>
+          Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+
+  <ion-content id="main-content" fullscreen>
+    <div class="header">
+      <div class="top-row">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="/assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+          <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="filter-row">
+        <div class="search-container">
+          <ion-icon name="search-outline" class="search-icon"></ion-icon>
+          <input type="search" [(ngModel)]="searchTerm" (input)="filterDishes()" placeholder="Search pasta" class="search-input" />
+        </div>
+
+        <div class="sort-container">
+          <ion-select
+            interface="popover"
+            [(ngModel)]="selectedCategory"
+            (ionChange)="filterDishes()"
+            class="icon-select">
+            <ion-select-option value="all">All Categories</ion-select-option>
+            <ion-select-option value="Long Pasta">Long Pasta</ion-select-option>
+            <ion-select-option value="Short Pasta">Short Pasta</ion-select-option>
+            <ion-select-option value="Stuffed Pasta">Stuffed Pasta</ion-select-option>
+            <ion-select-option value="Baked & Sheet Pasta">Baked & Sheet Pasta</ion-select-option>
+            <ion-select-option value="Soup & Small Pasta">Soup & Small Pasta</ion-select-option>
+          </ion-select>
+        
+          <ion-icon name="options-outline" class="sort-icon"></ion-icon>
+        </div>
+      </div>
+
+      <h1 class="section-title">Pasta Dishes</h1>
+
+      <div *ngFor="let category of filteredCategories" class="category-section">
+        <h2 class="category-title">{{ category.name }}</h2>
+
+        <div class="dishes-grid">
+           <div class="dish-card" *ngFor="let dish of category.dishes">
+            <img [src]="dish.image" alt="{{ dish.name }}">
+            <div class="card-info">
+              <h3>{{ dish.name }}</h3>
+              <p>{{ dish.description }}</p>
+              <!-- call the modal opener -->
+              <button class="order-btn" (click)="openOrderModal(dish)">Order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+</ion-app>

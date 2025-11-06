@@ -1,0 +1,79 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu" type="overlay">
+    <ion-content class="menu-content">
+
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" class="log-out-outline"></ion-icon> Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+  
+  <ion-content id="main-content" fullscreen>
+    <div class="header">
+      <div class="top-row">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="/assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+          <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+    
+    <div class="history-container">
+      <ion-card class="history-card">
+        <ion-card-header>
+          <img src="assets/icon/spastan logo (1).png" width="50%" style="align-self: center; padding: 20px;"/>
+
+          <ion-card-title>COMPANY HISTORY</ion-card-title>
+        </ion-card-header>
+        <hr>
+        <ion-card-content>
+          <p>
+            In 2025, <b>Spastan</b> opened its doors and serves delicious pasta meals with fresh produce and high-quality ingredients. Our beginning was humble, with the aim of our mission: to unite people with delicious food and cozy, friendly environment. Spastan became a home where families, friends, and lovers of pasta can spend warm moments together, enjoy delicious meals, and call a home. We are sure good pasta will help to make any day better, and each plate is prepared to be easy, well-satisfying, and tasty.
+          </p>
+        </ion-card-content>
+
+        <ion-card-title>Mission</ion-card-title>
+        <ion-card-content>
+          <p>
+            We are on a mission to create tasty pasta that is easy to consummate. Our emphasis is put on fresh food, easy-to-prepared meals, and welcoming services such that every time you eat at Spastan, you get a taste of comfort on a plate. Our vision is to have people visit the restaurant, have them stay to enjoy the ambiance and come back to experience it over and over again.
+          </p>
+        </ion-card-content>
+
+        <ion-card-title>Vision</ion-card-title>
+        <ion-card-content>
+          <p>
+            To become a place where all people can have a great pasta, feel welcome and walk away happy.
+          </p>
+        </ion-card-content>
+
+      </ion-card>
+    </div>
+  </ion-content>
+</ion-app>

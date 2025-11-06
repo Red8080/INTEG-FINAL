@@ -1,0 +1,70 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu" type="overlay">
+    <ion-content class="menu-content">
+
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" class="log-out-outline"></ion-icon> Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+  
+  <ion-content id="main-content" fullscreen>
+    <div class="header">
+      <div class="top-row">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="/assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+          <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="about-container">
+      <ion-card class="about-card">
+        <ion-card-header>
+          <img src="assets/icon/spastan logo (1).png" width="50%" style="align-self: center; padding: 20px;"/>
+
+          <ion-card-title>ABOUT THE APP</ion-card-title>
+        </ion-card-header>
+        <hr>
+        <ion-card-content>
+          <p>
+            Spastan application, a convenient and user-friendly interface to which the user can entertain the consumption of pasta that accurately recreates the tradition of authentic cuisine.
+
+            Browse through our menu, make orders conveniently and learn new favorites any time, based on personal preferences. 
+
+            Keep up with the latest dishes, special offers, and store announcements, and all of that, in one convenient, easy-to-use place. 
+
+            Spastan provides comfort, flavor and home feel to the customers right to their door therefore closing the gap between ease and culinary delight.
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+</ion-app>

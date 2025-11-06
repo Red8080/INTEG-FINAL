@@ -1,0 +1,89 @@
+<ion-app>
+  <ion-menu contentId="main-content" side="start" menuId="mainMenu" type="overlay">
+    <ion-content class="menu-content">
+
+      <div class="menu-profile">
+        <img [src]="user.image" alt="User" class="profile-pic" />
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.number }}</p>
+      </div>
+
+      <ion-list lines="none" class="menu-list">
+        <ion-item
+          button
+          *ngFor="let item of menuItems"
+          [routerLink]="item.route"
+          (click)="navigate(item)"
+        >
+          <ion-icon [name]="item.icon" slot="start"></ion-icon>
+          <ion-label>{{ item.label }}</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="menu-footer">
+        <ion-button expand="block" fill="solid" class="logout-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" class="log-out-outline"></ion-icon> Logout
+        </ion-button>
+      </div>
+    </ion-content>
+  </ion-menu>
+  
+  <ion-content id="main-content" fullscreen>
+    <div class="header">
+      <div class="top-row">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <div class="logo-container">
+          <img src="/assets/icon/spastan logo-name.png" alt="logo">
+        </div>
+
+        <ion-button fill="clear" class="cart-btn" (click)="goToCart()">
+          <ion-icon name="cart-outline" class="cart-icon"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="cont-container">
+      <ion-card class="cont-card">
+        <ion-card-header>
+          <ion-card-title>CONTACT US</ion-card-title>
+          <label class="description">Have concerns? Raise your concerns here. We are also delighted to receive a feedback from you!</label>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="cont-details">
+            <ion-icon name="location"></ion-icon>
+            <label class="description">Aurora Blvd, Cubao, Quezon City</label>
+          </div>
+          <div class="cont-details">
+            <ion-icon name="call"></ion-icon>
+            <label class="description">(63+) 9987654321</label>
+          </div>
+          <div class="cont-details">
+            <ion-icon name="mail"></ion-icon>
+            <label class="description">support@spastan.com</label>
+          </div>
+        </ion-card-content>
+      </ion-card>
+      
+      <ion-card class="cont-card-input">
+        <ion-card-content>
+          <div class="cont-input">
+            <p class="cont-descrip">Name</p>
+            <input type="text" class="inp" placeholder="Enter your Name">
+          </div>
+          <div class="cont-input">
+            <p class="cont-descrip">Email <span style="color: red;">*</span></p>
+            <input type="text" class="inp" placeholder="Enter your Email" required>
+          </div>
+          <div class="cont-input">
+            <p class="cont-descrip">Message</p>
+            <textarea name="" class="inp" cols="30" rows="5" placeholder="Your message here"></textarea>
+          </div>
+          <button class="submit-btn">Submit</button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ion-content>
+</ion-app>

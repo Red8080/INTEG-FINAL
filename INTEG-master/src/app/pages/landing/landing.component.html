@@ -1,0 +1,39 @@
+<div class="landing-container">
+  <img src="assets/icon/spastan logo (1).png" class="logo" />
+  <p class="line">
+    Let us help you discover the pasta that matches your taste!
+  </p>
+  <button id="btnStart">Get Started</button>
+</div>
+
+<div class="section-container" id="sec2">
+  <div class="sec-box">
+    <h2>Hello,</h2>
+    <p>Sign in to continue</p>
+
+    <div class="nav-tab">
+      <button class="tab active" id="tabLogin">Log In</button>
+      <button class="tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <div class="form active" id="loginForm">
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+<button class="btn" (click)="goToHome()">Log In</button>
+
+      <p class="verify">
+        Don't have an account? <button id="verifyBtn">Sign Up</button>
+      </p>
+    </div>
+
+    <div class="form" id="signupForm">
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <input type="password" placeholder="Confirm Password" required />
+      <button class="btn">sign up</button>
+      <p class="verify">
+        Already have an account? <button id="verifyBtn">Log In</button>
+      </p>
+    </div>
+  </div>
+</div>
